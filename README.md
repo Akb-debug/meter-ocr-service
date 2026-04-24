@@ -1,3 +1,24 @@
+# 📸 Meter OCR Service
+
+Microservice OCR développé avec FastAPI pour lire les valeurs de compteur à partir d’images (ESP32-CAM) et les renvoyer à un backend Spring Boot.
+
+---
+
+## 🚀 Objectif
+
+Ce service permet de :
+
+- Recevoir une image (compteur)
+- Appliquer un traitement d’image (OpenCV)
+- Extraire le texte (Tesseract OCR)
+- Isoler la valeur du compteur
+- Renvoyer une réponse JSON exploitable
+
+---
+
+## 🧠 Architecture
+
+
 # Meter OCR Service
 
 A FastAPI service for extracting meter readings from images using OCR.
