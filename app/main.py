@@ -2,6 +2,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import JSONResponse
 from app.schemas import OCRResponse
 from app.ocr_engine import run_ocr
+from app.anomaly_router import router as anomaly_router
 import os
 import shutil
 import uuid
@@ -11,6 +12,8 @@ app = FastAPI(
     description="Service OCR pour lecture des relevés de compteur depuis ESP32-CAM",
     version="1.0.0"
 )
+
+app.include_router(anomaly_router)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(BASE_DIR)
@@ -27,6 +30,12 @@ def home():
 def health():
     return {"status": "UP"}
 
+@app.get("/")
+def health_check():
+    return {
+        "status": "ok",
+        "service": "MeterEye FastAPI"
+    }
 
 @app.post("/ocr/read-meter", response_model=OCRResponse)
 async def read_meter(file: UploadFile = File(...)):
